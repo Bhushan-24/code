@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gallery Login & Signup</title>
+
+<link rel="icon" href="companylogo.jpg" type="image/png">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff4b7d,#7f00ff);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  background:#fff;
+  width:350px;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:20px;
+  color:#333;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:1px solid #ccc;
+  border-radius:5px;
+  outline:none;
+}
+
+input:focus{
+  border-color:#7f00ff;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  background:#ff4b7d;
+  color:#fff;
+  border:none;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:16px;
+  margin-top:10px;
+}
+
+button:hover{
+  background:#e13b6c;
+}
+
+.toggle{
+  text-align:center;
+  margin-top:15px;
+  cursor:pointer;
+  color:#7f00ff;
+  font-size:14px;
+}
+
+.hide{
+  display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LOGIN FORM -->
+  <div id="loginBox">
+
+    <h2>Login</h2>
+
+    <input type="email" id="loginEmail" placeholder="Enter Email">
+
+    <input type="password" id="loginPassword" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+
+    <div class="toggle" onclick="showSignup()">
+      Don't have an account? Sign Up
+    </div>
+
+  </div>
+
+  <!-- SIGNUP FORM -->
+  <div id="signupBox" class="hide">
+
+    <h2>Sign Up</h2>
+
+    <input type="text" id="signupName" placeholder="Full Name">
+
+    <input type="email" id="signupEmail" placeholder="Enter Email">
+
+    <input type="password" id="signupPassword" placeholder="Create Password">
+
+    <button onclick="signup()">Sign Up</button>
+
+    <div class="toggle" onclick="showLogin()">
+      Already have an account? Login
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+// SHOW SIGNUP
+function showSignup(){
+  document.getElementById("loginBox").classList.add("hide");
+  document.getElementById("signupBox").classList.remove("hide");
+}
+
+// SHOW LOGIN
+function showLogin(){
+  document.getElementById("signupBox").classList.add("hide");
+  document.getElementById("loginBox").classList.remove("hide");
+}
+
+// SIGNUP FUNCTION
+function signup(){
+
+  let name = document.getElementById("signupName").value;
+  let email = document.getElementById("signupEmail").value;
+  let password = document.getElementById("signupPassword").value;
+
+  if(name === "" || email === "" || password === ""){
+    alert("Please fill all fields");
+    return;
+  }
+
+  let user = {
+    name:name,
+    email:email,
+    password:password
+  };
+
+  localStorage.setItem("galleryUser", JSON.stringify(user));
+
+  alert("Signup Successful!");
+
+  showLogin();
+}
+
+// LOGIN FUNCTION
+function login(){
+
+  let loginEmail = document.getElementById("loginEmail").value;
+  let loginPassword = document.getElementById("loginPassword").value;
+
+  let savedUser = JSON.parse(localStorage.getItem("galleryUser"));
+
+  if(savedUser == null){
+    alert("No user found. Please Sign Up!");
+    return;
+  }
+
+  if(loginEmail === savedUser.email &&
+     loginPassword === savedUser.password){
+
+      alert("Login Successful!");
+
+      window.location.href = "updategallery.html";
+
+  }else{
+      alert("Invalid Email or Password");
+  }
+}
+
+</script>
+
+</body>
+</html>
